@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikmet Atölyesi — Kitap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script>(function(){var t=localStorage.getItem('hikmet_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="header-inner container">
+    <a href="index.html" class="header-logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="var(--primary)" opacity=".15"/>
+          <polygon points="14,5 23,9.5 23,18.5 14,23 5,18.5 5,9.5" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="3.5" fill="var(--primary)"/>
+        </svg>
+      </div>
+      <span class="logo-text">Hikmet Atölyesi</span>
+    </a>
+    <div id="breadcrumb-area"></div>
+    <div class="header-actions">
+      <div class="score-widget" id="score-widget" style="cursor:pointer" onclick="if(window.HikmetNav)HikmetNav.profilGoster()">
+        <span class="score-widget-icon">⭐</span>
+        <span class="score-widget-value" id="header-puan">0</span>
+        <span class="score-widget-rank" id="header-rutbe">Talip</span>
+      </div>
+      <button class="icon-btn" id="theme-toggle" title="Tema Değiştir">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="container">
+    <!-- Book detail header -->
+    <div class="book-detail-header reveal" id="book-detail-header">
+      <div class="breadcrumb" id="page-breadcrumb"></div>
+      <div class="book-detail-inner">
+        <div class="book-detail-icon" id="book-icon">📚</div>
+        <div class="book-detail-info">
+          <h1 class="book-detail-title" id="page-title">Kitap Yükleniyor...</h1>
+          <p class="book-detail-meta" id="book-meta"></p>
+          <div class="book-detail-progress" id="book-progress-area"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit list -->
+    <div class="section-label reveal">
+      <h2 class="section-label-text" id="units-label">Üniteler</h2>
+    </div>
+    <div class="unit-list" id="units-list">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <!-- Unit detail (shown when unit selected) -->
+    <div id="unit-detail-area" style="display:none">
+      <div class="section-label reveal" style="margin-top:2rem">
+        <h2 class="section-label-text" id="unit-detail-label">Oyun Türleri</h2>
+        <p class="section-label-sub" id="unit-detail-sub"></p>
+      </div>
+      <div class="game-types-grid" id="game-types-grid"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2024 Hikmet Atölyesi · <a href="index.html" class="footer-link">Ana Sayfa</a></p>
+    </div>
+  </div>
+</footer>
+
+<div id="modal-container"></div>
+<div id="toast-container"></div>
+
+<script src="js/config.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/theme.js"></script>
+<script src="js/core/gamification.js"></script>
+<script src="js/core/achievements.js"></script>
+<script src="js/core/progress.js"></script>
+<script src="js/ui/navigation.js"></script>
+<script src="js/ui/components.js"></script>
+<script src="js/ui/animations.js"></script>
+<script src="js/ui/scroll.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn && window.HikmetTheme) {
+    themeBtn.addEventListener('click', function() { HikmetTheme.toggle(); });
+  }
+  function updateThemeIcon() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var sun = document.querySelector('.icon-sun');
+    var moon = document.querySelector('.icon-moon');
+    if (sun) sun.style.display = isDark ? 'none' : 'block';
+    if (moon) moon.style.display = isDark ? 'block' : 'none';
+  }
+  updateThemeIcon();
+  document.addEventListener('hikmet:themeChange', updateThemeIcon);
+
+  var header = document.getElementById('site-header');
+  window.addEventListener('scroll', function() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  if (window.HikmetApp) HikmetApp.initKitap();
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+});
+</script>
+</body>
+</html>

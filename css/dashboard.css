@@ -1,0 +1,437 @@
+/* ============================================================
+   HİKMET ATÖLYESİ - Dashboard (Sınıf & Kitap)
+   ============================================================ */
+
+/* === DASHBOARD HERO === */
+.dash-hero {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: white;
+  padding: var(--space-10) var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dash-hero-inner {
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.dash-hero-title {
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-extrabold);
+  color: white;
+  margin-bottom: var(--space-2);
+}
+
+.dash-hero-subtitle {
+  font-size: var(--text-lg);
+  color: rgba(255,255,255,0.8);
+}
+
+.dash-hero-stats {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.dash-stat {
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--border-radius-lg);
+  padding: var(--space-4) var(--space-6);
+  backdrop-filter: blur(10px);
+}
+
+.dash-stat-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-extrabold);
+  color: white;
+  display: block;
+  line-height: 1;
+}
+
+.dash-stat-label {
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.75);
+  margin-top: var(--space-1);
+  display: block;
+}
+
+/* === KULLANICI PROFİL PANELİ === */
+.user-panel {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-xl);
+  padding: var(--space-6);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.user-panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.user-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.user-name { font-size: var(--text-xl); font-weight: var(--font-weight-bold); }
+.user-rank-display { margin-top: var(--space-1); }
+
+.rank-progress {
+  margin-bottom: var(--space-5);
+}
+
+.rank-progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.rank-progress-label { font-size: var(--text-sm); color: var(--text-secondary); font-weight: var(--font-weight-medium); }
+.rank-progress-next { font-size: var(--text-sm); color: var(--text-tertiary); }
+
+.user-achievements-preview {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.achievement-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-warning-light);
+  border: 2px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.achievement-mini:hover { transform: scale(1.2); }
+.achievement-mini.locked { opacity: 0.35; filter: grayscale(1); border-color: var(--border-color); background: var(--bg-tertiary); }
+
+/* === GENEL İLERLEME === */
+.overall-progress-section {
+  padding: var(--space-8);
+  background: var(--bg-card);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--border-color);
+}
+
+.overall-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-5);
+}
+
+.overall-progress-title { font-size: var(--text-lg); font-weight: var(--font-weight-bold); }
+
+.books-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.book-progress-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.book-progress-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.book-progress-item[data-book="dkab"] .book-progress-icon { background: var(--color-dkab-light); }
+.book-progress-item[data-book="ph"] .book-progress-icon { background: var(--color-ph-light); }
+.book-progress-item[data-book="kuran"] .book-progress-icon { background: var(--color-kuran-light); }
+.book-progress-item[data-book="arapca"] .book-progress-icon { background: var(--color-arapca-light); }
+
+.book-progress-info { flex: 1; min-width: 0; }
+.book-progress-name { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-1); }
+
+.book-progress-pct {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* === KİTAP KART DETAY === */
+.book-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  background: var(--bg-card);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--border-color);
+  margin-bottom: var(--space-6);
+}
+
+.book-detail-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.book-detail-info { flex: 1; min-width: 0; }
+
+.book-detail-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-extrabold);
+  margin-bottom: var(--space-2);
+}
+
+.book-detail-meta {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.book-detail-stats {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.book-detail-stat-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-extrabold);
+  display: block;
+  line-height: 1;
+}
+
+.book-detail-stat-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* === ÜNİTE DETAY === */
+.unit-detail-card {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-xl);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.unit-detail-header {
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.unit-detail-number {
+  font-family: var(--font-mono);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-primary);
+  line-height: 1;
+  opacity: 0.3;
+}
+
+.unit-detail-title { font-size: var(--text-2xl); font-weight: var(--font-weight-bold); }
+
+.unit-detail-progress {
+  padding: var(--space-4) var(--space-6);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.unit-progress-games {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.unit-progress-game-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+}
+
+.unit-progress-game-dot.done {
+  background: var(--color-success-light);
+  border-color: var(--color-success);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .dash-hero-inner { flex-direction: column; text-align: center; }
+  .dash-hero-stats { justify-content: center; }
+  .book-detail-header { flex-direction: column; align-items: center; text-align: center; }
+  .book-detail-stats { justify-content: center; }
+  .dash-hero-title { font-size: var(--text-3xl); }
+}
+
+@media (max-width: 480px) {
+  .dash-hero-stats { flex-wrap: wrap; justify-content: center; }
+  .dash-stat { padding: var(--space-3) var(--space-4); }
+}
+
+/* ============================================================
+   BRIDGE — sinif.html / kitap.html aliases
+   ============================================================ */
+
+/* Main content spacing */
+.main-content { padding:2rem 0 4rem; min-height:calc(100vh - 64px); }
+
+/* Dashboard hero (used in sinif.html) */
+.dashboard-hero { margin-bottom:2rem; }
+.dashboard-hero-text .breadcrumb { margin-bottom:.75rem; }
+.dashboard-title { font-size:clamp(1.75rem,3vw,2.5rem); font-weight:800; color:var(--text-primary); margin-bottom:.35rem; }
+.dashboard-subtitle { color:var(--text-secondary); font-size:1rem; }
+.dashboard-hero-stats { display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.25rem; }
+
+/* Stat chip for dashboard (white bg version) */
+.dash-stat .dash-stat-val { font-family:var(--font-mono); font-size:1.5rem; font-weight:800; color:var(--primary,var(--color-primary)); display:block; line-height:1; }
+.dash-stat .dash-stat-label { font-size:.75rem; color:var(--text-secondary); margin-top:.2rem; display:block; }
+.dashboard-hero .dash-stat { background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--border-radius-lg,.75rem); padding:.75rem 1.25rem; }
+
+/* Profile panel */
+.profile-panel { background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--border-radius-xl,1rem); padding:1.25rem 1.5rem; margin-bottom:2rem; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+.profile-panel-inner { display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap; }
+.profile-left { display:flex; align-items:center; gap:.875rem; }
+.rank-badge-large { font-size:2rem; width:52px; height:52px; display:flex; align-items:center; justify-content:center; background:rgba(13,148,136,.08); border-radius:50%; }
+.profile-rank-name { font-size:1rem; font-weight:700; color:var(--text-primary); }
+.profile-points { font-size:.85rem; color:var(--primary,var(--color-primary)); font-weight:600; font-family:var(--font-mono); }
+.profile-progress-area { flex:1; min-width:160px; }
+.profile-progress-label { display:flex; justify-content:space-between; font-size:.8rem; color:var(--text-secondary); margin-bottom:.4rem; }
+
+/* Score widget in header */
+.score-widget { display:flex; align-items:center; gap:.4rem; padding:.35rem .875rem; background:rgba(13,148,136,.08); border:1px solid rgba(13,148,136,.2); border-radius:99px; font-size:.85rem; transition:all .2s; }
+.score-widget:hover { background:rgba(13,148,136,.14); }
+.score-widget-icon { font-size:.9rem; }
+.score-widget-value { font-weight:700; font-family:var(--font-mono); color:var(--primary,var(--color-primary)); }
+.score-widget-rank { color:var(--text-secondary); font-size:.8rem; }
+
+/* Section labels */
+.section-label { margin-bottom:1.25rem; display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap; }
+.section-label-text { font-size:1.25rem; font-weight:700; color:var(--text-primary); }
+.section-label-sub { font-size:.9rem; color:var(--text-secondary); }
+
+/* Book card aliases (emoji variant) */
+.book-card { display:flex; align-items:center; gap:1.25rem; padding:1.5rem; background:var(--bg-card); border-radius:var(--border-radius-xl,1rem); border:2px solid var(--border-color); text-decoration:none; color:inherit; transition:all .2s; }
+.book-card:hover { border-color:var(--book-color,var(--primary,#0d9488)); box-shadow:0 6px 24px rgba(13,148,136,.12); transform:translateY(-3px); }
+.book-card-emoji { font-size:2.5rem; flex-shrink:0; }
+.book-card-body { flex:1; }
+.book-card-meta { font-size:.8rem; color:var(--text-tertiary); margin-top:.15rem; }
+.book-card-arrow { font-size:1.25rem; color:var(--text-tertiary); transition:all .2s; }
+.book-card:hover .book-card-arrow { transform:translateX(4px); color:var(--primary,var(--color-primary)); }
+
+/* Book grid */
+.book-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; }
+
+/* Unit list */
+.unite-item { background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--border-radius-xl,1rem); overflow:hidden; transition:all .2s; margin-bottom:.75rem; }
+.unite-item:hover { border-color:var(--primary,var(--color-primary)); box-shadow:0 4px 16px rgba(13,148,136,.08); }
+.unite-item.active { border-color:var(--primary,var(--color-primary)); }
+.unite-item-inner { display:flex; align-items:center; gap:1rem; padding:1.25rem 1.5rem; cursor:pointer; user-select:none; }
+.unite-number { width:36px; height:36px; border-radius:50%; background:rgba(13,148,136,.1); color:var(--primary,var(--color-primary)); font-weight:800; font-size:.9rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.unite-info { flex:1; min-width:0; }
+.unite-title { font-size:.95rem; font-weight:600; color:var(--text-primary); }
+.unite-meta { font-size:.8rem; color:var(--text-secondary); margin-top:.15rem; }
+.unite-progress-chips { display:flex; gap:.3rem; flex-shrink:0; }
+.unite-oyun-chip { font-size:.9rem; opacity:.35; transition:opacity .15s; }
+.unite-oyun-chip.done { opacity:1; }
+.unite-chevron { color:var(--text-tertiary); font-size:1.1rem; transition:transform .25s; flex-shrink:0; }
+
+/* Game types grid */
+.game-types-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+.game-type-btn { display:flex; flex-direction:column; align-items:center; text-align:center; padding:1.5rem 1rem; background:var(--bg-card); border:2px solid var(--border-color); border-radius:var(--border-radius-xl,1rem); text-decoration:none; color:inherit; transition:all .2s; position:relative; }
+.game-type-btn:hover:not(.disabled) { border-color:var(--primary,var(--color-primary)); box-shadow:0 6px 20px rgba(13,148,136,.12); transform:translateY(-3px); }
+.game-type-btn.disabled { opacity:.5; cursor:default; }
+.game-type-btn.completed { border-color:var(--color-success,#16a34a); }
+.game-type-emoji { font-size:2.25rem; margin-bottom:.75rem; }
+.game-type-name { font-size:.875rem; font-weight:700; color:var(--text-primary); margin-bottom:.35rem; }
+.game-type-desc { font-size:.78rem; color:var(--text-secondary); line-height:1.4; }
+.game-type-done { position:absolute; top:.625rem; right:.625rem; background:var(--color-success,#16a34a); color:white; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; }
+.game-type-empty { font-size:.72rem; color:var(--text-tertiary); margin-top:.4rem; }
+
+/* Skeleton loading */
+.skeleton-card { height:100px; background:var(--bg-secondary); border-radius:var(--border-radius-xl,1rem); animation:shimmer 1.5s ease-in-out infinite; }
+@keyframes shimmer { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* Book detail aliases */
+.book-detail-inner { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.book-detail-progress { display:flex; align-items:center; margin-top:.75rem; }
+
+/* Breadcrumb in page */
+.breadcrumb { display:flex; align-items:center; gap:.35rem; font-size:.85rem; color:var(--text-secondary); margin-bottom:.5rem; }
+.breadcrumb-link { color:var(--text-secondary); text-decoration:none; transition:color .15s; }
+.breadcrumb-link:hover { color:var(--primary,var(--color-primary)); }
+.breadcrumb-sep { color:var(--text-tertiary); }
+.breadcrumb-current { color:var(--text-primary); font-weight:500; }
+
+/* Simple progress bar (used inline) */
+.progress-bar { height:6px; background:var(--bg-secondary); border-radius:99px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg, var(--color-primary), var(--color-primary-light)); border-radius:99px; transition:width .6s ease; }
+
+/* Responsive */
+@media (max-width:768px) {
+  .book-grid { grid-template-columns:1fr; }
+  .game-types-grid { grid-template-columns:repeat(2,1fr); }
+  .profile-panel-inner { flex-wrap:wrap; }
+}
+@media (max-width:480px) {
+  .game-types-grid { grid-template-columns:repeat(2,1fr); }
+  .unite-progress-chips { display:none; }
+}

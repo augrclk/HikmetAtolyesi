@@ -1,0 +1,285 @@
+/* ============================================================
+   HİKMET ATÖLYESİ - Animasyonlar & Geçişler
+   ============================================================ */
+
+/* === SCROLL REVEAL === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+
+.reveal-left.revealed,
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 600ms ease, transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Gecikme sınıfları */
+.delay-1 { transition-delay: 100ms !important; }
+.delay-2 { transition-delay: 200ms !important; }
+.delay-3 { transition-delay: 300ms !important; }
+.delay-4 { transition-delay: 400ms !important; }
+.delay-5 { transition-delay: 500ms !important; }
+.delay-6 { transition-delay: 600ms !important; }
+
+/* === OYUN MİKRO-ETKİLEŞİMLER === */
+@keyframes correctPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+  70%  { box-shadow: 0 0 0 16px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+.animate-correct {
+  animation: correctPulse 600ms ease forwards;
+  background: var(--color-success-light) !important;
+  border-color: var(--color-success) !important;
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  15%  { transform: translateX(-10px); }
+  30%  { transform: translateX(10px); }
+  45%  { transform: translateX(-7px); }
+  60%  { transform: translateX(7px); }
+  75%  { transform: translateX(-4px); }
+  90%  { transform: translateX(4px); }
+}
+
+.animate-wrong {
+  animation: wrongShake 500ms ease forwards;
+  background: var(--color-error-light) !important;
+  border-color: var(--color-error) !important;
+}
+
+/* === KUTLAMA === */
+@keyframes confettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === RÜTBE TERFİ === */
+@keyframes rankUp {
+  0%   { transform: scale(0) translateY(20px); opacity: 0; }
+  50%  { transform: scale(1.15) translateY(-10px); opacity: 1; }
+  70%  { transform: scale(0.95) translateY(5px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.rank-up-anim { animation: rankUp 700ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* === ROZET AÇILMA === */
+@keyframes badgeUnlock {
+  0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(10deg); }
+  80%  { transform: scale(0.95) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.badge-unlock-anim { animation: badgeUnlock 800ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+@keyframes goldGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(212, 160, 23, 0.3); }
+  50%       { box-shadow: 0 0 40px rgba(212, 160, 23, 0.6); }
+}
+
+.badge-glow { animation: goldGlow 2s ease infinite; }
+
+/* === LOGO GEOMETRİK ARKA PLAN === */
+@keyframes geometricFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%  { transform: translateY(-15px) rotate(3deg); }
+  66%  { transform: translateY(8px) rotate(-2deg); }
+}
+
+.geometric-pattern {
+  animation: geometricFloat 8s ease-in-out infinite;
+}
+
+.geometric-pattern:nth-child(2) { animation-delay: -2s; animation-duration: 10s; }
+.geometric-pattern:nth-child(3) { animation-delay: -4s; animation-duration: 12s; }
+.geometric-pattern:nth-child(4) { animation-delay: -6s; animation-duration: 9s; }
+
+/* === HERO ANİMASYONLARI === */
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-animate-1 { animation: heroFadeIn 700ms ease 200ms both; }
+.hero-animate-2 { animation: heroFadeIn 700ms ease 400ms both; }
+.hero-animate-3 { animation: heroFadeIn 700ms ease 600ms both; }
+.hero-animate-4 { animation: heroFadeIn 700ms ease 800ms both; }
+
+/* === PARALAKS === */
+.parallax-wrapper { overflow: hidden; }
+
+/* === KART HOVER === */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* === LOADING SKELETİ === */
+@keyframes skeletonWave {
+  0%   { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%);
+  background-size: 400px 100%;
+  animation: skeletonWave 1.5s ease infinite;
+  border-radius: var(--border-radius-sm);
+}
+
+/* === BUTON RIPPLE === */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* === DRAG & DROP === */
+.dragging {
+  opacity: 0.5;
+  transform: scale(1.03);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  cursor: grabbing !important;
+}
+
+.drag-over {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary-ultra-light) !important;
+  transform: scale(1.02);
+}
+
+.drop-zone {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  transition: all var(--transition-fast);
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-zone.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-ultra-light);
+}
+
+/* === GEÇİŞ ANİMASYONLARI === */
+.fade-in { animation: fadeIn 400ms ease both; }
+.fade-out { animation: fadeOut 300ms ease both; }
+.slide-up { animation: slideUp 400ms ease both; }
+.slide-down { animation: slideDown 400ms ease both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* === SAYAÇ ANİMASYONU === */
+@keyframes countUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.count-animate { animation: countUp 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* === EŞLEŞTIRME === */
+@keyframes matchSuccess {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+.match-success { animation: matchSuccess 500ms ease forwards; }
+
+/* === BULMACA === */
+@keyframes wordFound {
+  0%   { background: transparent; }
+  30%  { background: rgba(212, 160, 23, 0.4); }
+  100% { background: rgba(212, 160, 23, 0.15); }
+}
+
+.word-found { animation: wordFound 500ms ease forwards; }
+
+/* === ÖNİZLEME/MOTİF === */
+@keyframes islamicPattern {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.rotating-pattern { animation: islamicPattern 30s linear infinite; }
+.rotating-pattern-reverse { animation: islamicPattern 20s linear infinite reverse; }
